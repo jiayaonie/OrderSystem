@@ -91,17 +91,24 @@ export default {
       }
 
       try {
-        let res = await this.$http.post('/register', this.user);
-        if (res.code === 200) {
-          this.$message.success("注册成功！");
-          this.$router.push("/login");
-        } else {
-          this.$message.error(res.msg || "注册失败");
-        }
-      } catch (e) {
-        this.$message.error("网络异常，请稍后重试");
-      }
+    let submitData = {
+      username: this.user.username,
+      password: this.user.password
+    };
+    let res = await this.$http.post('/register', submitData);
+
+    // 处理正常返回
+    if (res && res.code === 200) {
+      this.$message.success("注册成功！");
+      this.$router.push("/login");
+    } else {
+      // 提示用户名重复
+      this.$message.warning("用户名已存在，请更换其他用户名！");
     }
+  } catch (e) {
+    this.$message.warning("用户名已存在，请更换其他用户名！");
+     }
+   }
   }
 };
 </script>
