@@ -1,0 +1,17 @@
+package com.example.ordersystem.pojo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class OrderDetail {
+    private Integer id;
+    private Integer orderId;
+    private Integer dishesId;
+    private Integer dishesCount;
+    private Order order;
+    private Dishes dishes;
+}
