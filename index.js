@@ -11,6 +11,5 @@ const routes = [
   { path: '/stock', component: () => import('@/views/Stock.vue') },
   { path: '/report', component: () => import('@/views/Report.vue') }
 ]
-
 const router = new VueRouter({ routes })
 export default router
