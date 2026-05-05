@@ -1,0 +1,14 @@
+package com.example.ordersystem.pojo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Carts {
+    private Integer id;//对应购物车id
+    private Integer userId;//对应用户
+    private User user;//关联对象，一个购物车属于一个用户，可以通过关联对象查询购物车时，直接获取对应用户信息
+}
