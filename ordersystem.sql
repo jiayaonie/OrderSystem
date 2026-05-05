@@ -29,3 +29,19 @@ CREATE TABLE `carts`  (
 -- ----------------------------
 INSERT INTO `carts` VALUES (1, 3);
 INSERT INTO `carts` VALUES (4, 4);
+-- ----------------------------
+-- Table structure for dishes
+-- ----------------------------
+DROP TABLE IF EXISTS `dishes`;
+CREATE TABLE `dishes`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `dishes_name` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `price` double NULL DEFAULT NULL,
+  `sales` int(11) NULL DEFAULT NULL,
+  `description` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `recommend` int(11) NULL DEFAULT NULL,
+  `img_url` varchar(255) CHARACTER SET utf8 COLLATE utf8_general_ci NULL DEFAULT NULL,
+  `status` int(11) NULL DEFAULT NULL,
+  `category_id` int(11) NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
