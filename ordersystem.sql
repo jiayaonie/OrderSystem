@@ -27,3 +27,5 @@ CREATE TABLE `carts`  (
 -- ----------------------------
 -- Records of carts
 -- ----------------------------
+INSERT INTO `carts` VALUES (1, 3);
+INSERT INTO `carts` VALUES (4, 4);
