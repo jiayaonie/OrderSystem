@@ -1,0 +1,21 @@
+package com.example.ordersystem.pojo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Date;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Order {
+    private Integer id;
+    private Integer userId;
+    private Integer status;   // 1为已下单，2为已支付，3为已完成
+    private Date orderTime;// 下单时间
+    private Double totalPrice; //总金额
+    private String remark; //备注
+
+    private User user;
+}
