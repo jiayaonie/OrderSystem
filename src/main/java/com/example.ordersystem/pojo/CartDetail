@@ -1,0 +1,17 @@
+package com.example.ordersystem.pojo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class CartDetail {
+    private Integer id;//购物车id
+    private Integer cartId;//所属购物车id
+    private Integer dishesId;//菜品id
+    private Integer dishesCount;//菜品数量
+    private Carts cart;//关联购物车对象（一对多）
+    private Dishes dishes;//关联菜品对象（多对一）
+}
