@@ -20,7 +20,7 @@ import axios from 'axios'
 // 设置后端请求基础路径
 axios.defaults.baseURL = "http://localhost:8080"
 
-// 响应拦截器：处理后端返回结果
+// 处理后端返回结果
 axios.interceptors.response.use(function (resp) {
   let data = resp.data
   if (data.code === 444) {
