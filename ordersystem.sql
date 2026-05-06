@@ -57,6 +57,12 @@ CREATE TABLE `orderdetail`  (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
 -- ----------------------------
+-- Records of orderdetail
+-- ----------------------------
+INSERT INTO `orderdetail` VALUES (1, 1, 1, 1);
+INSERT INTO `orderdetail` VALUES (2, 1, 2, 1);
+INSERT INTO `orderdetail` VALUES (3, 1, 4, 3);
+-- ----------------------------
 -- Table structure for orders
 -- ----------------------------
 DROP TABLE IF EXISTS `orders`;
