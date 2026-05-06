@@ -20,13 +20,13 @@ public class UserController {
     // 获取所有用户
     @GetMapping("/users")
     public Result getAllUsers() {
-        return new Result(userService.queryAllUser(), "懂得的懂", 200);
+        return new Result(userService.queryAllUser(), "查询成功", 200);
     }
 
     // 获取单个用户
     @GetMapping("/user/{id}")
     public Result getUserById(@PathVariable Integer id) {
-        return new Result(userService.queryUserById(id), "哈哈哈", 200);
+        return new Result(userService.queryUserById(id), "查询成功", 200);
     }
 
     //分页获取
@@ -88,13 +88,13 @@ public class UserController {
         User addDb = userService.login(user);
         if (addDb == null) {
             result.setCode(500);
-            result.setMsg("登陆失败");
+            result.setMsg("登录失败");
             return result;
         }
         String token = JwtUtils.createToken(addDb.getId().toString(), addDb.getUsername());
         result.setData(token);
         result.setCode(200);
-        result.setMsg("登陆成功");
+        result.setMsg("登录成功");
         return result;
     }
 
@@ -114,8 +114,6 @@ public class UserController {
             result.setMsg("注册失败");
             return result;
         }
-//        String token = JwtUtils.createToken(addDb.getId().toString(), addDb.getUsername());
-//        result.setData(token);
         result.setCode(200);
         result.setMsg("注册成功");
         return result;
