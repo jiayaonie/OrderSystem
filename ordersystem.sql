@@ -46,6 +46,17 @@ CREATE TABLE `dishes`  (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
 -- ----------------------------
+-- Table structure for category -- ----------------------------
+DROP TABLE IF EXISTS `category`;
+CREATE TABLE `category` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '分类ID',
+  `name` varchar(50) NOT NULL COMMENT '分类名称',
+  `type` int(11) NOT NULL COMMENT '一级分类类型：1推荐/2最新/3热门',
+  `sort` int(11) DEFAULT 0 COMMENT '排序号',
+  `status` int(11) DEFAULT 1 COMMENT '1启用 0禁用',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+-- ----------------------------
 -- Table structure for orderdetail
 -- ----------------------------
 DROP TABLE IF EXISTS `orderdetail`;
