@@ -95,6 +95,19 @@ CREATE TABLE `users`  (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
 -- ----------------------------
+-- Records of users
+-- ----------------------------
+INSERT INTO `users` VALUES (1, 'hhh', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (2, 'sss', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (3, 'mhy', '123456', 1, NULL, 'null', '110', 1);
+INSERT INTO `users` VALUES (4, 'aaa', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (5, 'bbb', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (6, 'ccc', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (7, 'lwq', '123456', 1, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (8, 'tyj', '123456', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (9, 'zzz', '123456', 0, NULL, NULL, NULL, NULL);
+INSERT INTO `users` VALUES (10, 'why', '123456', 0, NULL, NULL, NULL, NULL);
+-- ----------------------------
 -- Table structure for comments 
 -- ----------------------------
 DROP TABLE IF EXISTS `comments`;
