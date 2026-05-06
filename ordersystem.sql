@@ -84,3 +84,18 @@ CREATE TABLE `users`  (
   `sex` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
+-- ----------------------------
+-- Table structure for comments 
+-- ----------------------------
+DROP TABLE IF EXISTS `comments`;
+CREATE TABLE `comments` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL COMMENT '用户ID',
+  `order_id` int(11) NOT NULL COMMENT '订单ID',
+  `dishes_id` int(11) NOT NULL COMMENT '菜品ID',
+  `content` text CHARACTER SET utf8 COLLATE utf8_general_ci COMMENT '评价内容',
+  `score` int(11) DEFAULT 5 COMMENT '评分1-5分',
+  `create_time` datetime DEFAULT NULL COMMENT '评价时间',
+  `status` int(11) DEFAULT 1 COMMENT '0隐藏 1显示',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci ROW_FORMAT=Compact;
