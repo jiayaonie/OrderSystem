@@ -1,15 +1,97 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+import Front from '../views/Front.vue'
+import MainView from '@/views/MainView.vue'
+import test123 from '@/views/test123.vue'
+import Login from '../views/Login.vue'
+import User from '@/views/manage/file/User.vue'
+import Person from '@/views/manage/file/Person.vue'
+import Foods from '@/views/manage/file/Foods.vue'
+import FoodInfo from '@/views/manage/file/FoodInfo.vue'
+import Register from '../views/Register.vue'
+import Manage from '../views/manage/Manage.vue'
+import Order from '../views/manage/file/Order.vue'
 
 Vue.use(VueRouter)
 
 const routes = [
-  { path: '/', redirect: '/goods' },
-  { path: '/goods', component: () => import('@/views/Goods.vue') },
-  { path: '/inbound', component: () => import('@/views/Inbound.vue') },
-  { path: '/outbound', component: () => import('@/views/Outbound.vue') },
-  { path: '/stock', component: () => import('@/views/Stock.vue') },
-  { path: '/report', component: () => import('@/views/Report.vue') }
+  {
+    path: '/',
+    name: 'Front',
+    component: Front
+  },
+
+  // 后台管理
+  {
+    path: '/manage',
+    name: 'manage',
+    component: () => import('../views/manage/Manage.vue'),
+    redirect: "/manage/home",
+    meta: {
+      title: '后台',
+      path: '后台',
+      requireAuth: true
+    },
+    children: [
+      {
+        path: 'home',
+        name: 'home',
+        meta: {
+          title: '主页',
+          path: '主页',
+          requireAuth: true
+        },
+        component: () => import('../views/manage/Home.vue')
+      },
+      {
+        path: 'Foods',
+        name: 'Foods',
+        component: Foods
+      },
+      {
+        path: 'FoodInfo',
+        name: 'FoodInfo',
+        component: FoodInfo
+      },
+      {
+        path: 'User',
+        name: 'User',
+        component: User
+      },
+      {
+        path: 'Order',
+        name: 'Order',
+        component: Order
+      }
+    ]
+  },
+
+  { path: '/test123', name: 'test123', component: test123 },
+  { path: '/user', name: 'user', component: User },
+  { path: '/login', name: 'Login', component: Login },
+  { path: '/register', name: 'Register', component: Register },
+  { path: '/person', name: 'Person', component: Person },
+  { path: '/QRCodeModal', name: 'QRCodeModal', component: () => import('@/views/QRCodeModal.vue') },
+  { path: '/about', name: 'about', component: () => import('../views/AboutView.vue') }
 ]
-const router = new VueRouter({ routes })
+
+const router = new VueRouter({
+  routes
+})
+
+// 登录拦截
+router.beforeEach((to, from, next) => {
+  if (to.path === '/login' || to.path === '/register') {
+    next()
+    return
+  }
+  const token = localStorage.getItem('token')
+  if (token) {
+    next()
+  } else {
+    next('/login')
+  }
+})
+
 export default router
