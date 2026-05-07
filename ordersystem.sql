@@ -46,6 +46,22 @@ CREATE TABLE `dishes`  (
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8 COLLATE = utf8_general_ci ROW_FORMAT = Compact;
 -- ----------------------------
+-- Records of dishes
+-- ----------------------------
+INSERT INTO `dishes` VALUES (1, '咖喱鱼蛋', 12, 0, '港式风味', 1, NULL, 1, 1);
+INSERT INTO `dishes` VALUES (2, '菠萝咕咾肉', 28, 0, '酸甜可口', 1, NULL, 1, 2);
+INSERT INTO `dishes` VALUES (3, '冰豆花', 8, 0, '清凉甜品', 1, NULL, 1, 3);
+INSERT INTO `dishes` VALUES (4, '圣代', 6, 0, '冰淇淋甜品', 1, NULL, 1, 3);
+INSERT INTO `dishes` VALUES (5, '汉堡', 18, 0, '西式快餐', 1, NULL, 1, 4);
+INSERT INTO `dishes` VALUES (6, '炒刀削', 15, 0, '面食主食', 1, NULL, 1, 6);
+INSERT INTO `dishes` VALUES (7, '可乐', 4, 0, '碳酸饮料', 1, NULL, 1, 4);
+INSERT INTO `dishes` VALUES (8, '水', 2, 0, '饮用水', 1, NULL, 1, 4);
+INSERT INTO `dishes` VALUES (9, '炒米粉', 14, 0, '米粉主食', 1, NULL, 1, 1);
+INSERT INTO `dishes` VALUES (10, '煲仔饭', 22, 0, '粤式主食', 1, NULL, 1, 7);
+INSERT INTO `dishes` VALUES (11, '汉堡＋可乐', 20, 0, '热销套餐', 1, NULL, 1, 8);
+INSERT INTO `dishes` VALUES (12, '煲仔饭＋咖喱鱼蛋', 32, 0, '推荐套餐', 1, NULL, 1, 9);
+
+-- ----------------------------
 -- Table structure for category 
 -- ----------------------------
 DROP TABLE IF EXISTS `category`;
