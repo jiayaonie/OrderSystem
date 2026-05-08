@@ -1,0 +1,24 @@
+package com.example.ordersystem.pojo;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.util.Date;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Comment {
+    private Integer id;
+    private Integer userId;
+    private Integer orderId;
+    private Integer dishesId;
+    private String content;
+    private Integer score;
+    private Date createTime;
+    private Integer status;
+
+    private User user;
+    private Dishes dishes;
+}
