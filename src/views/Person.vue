@@ -62,7 +62,7 @@ export default {
       headers: {
         'Authorization': 'Bearer ' + localStorage.getItem('token') 
       },
-      editable: true // 保留你原始的初始值
+      editable: true 
     };
   },
   methods: {
@@ -124,8 +124,8 @@ export default {
   width: 500px;
   margin: 80px auto;
   padding: 30px;
-  border-radius: 10px; // 统一圆角
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1); // 增加阴影
+  border-radius: 10px; 
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
   border: none;
 }
 
@@ -167,7 +167,7 @@ export default {
   width: 138px;
   height: 138px;
   display: block;
-  border-radius: 8px; // 头像圆角优化
+  border-radius: 8px; 
 }
 
 /* 按钮组*/
@@ -176,8 +176,8 @@ export default {
   margin-top: 20px;
 }
 .btn-group .el-button {
-  margin: 0 10px; // 均匀间距
-  background-color: #e75c09; // 统一主题色
+  margin: 0 10px; 
+  background-color: #e75c09; 
   border-color: #e75c09;
 }
 .btn-group .el-button:hover {
