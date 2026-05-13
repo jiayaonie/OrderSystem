@@ -34,7 +34,7 @@ export default new Router({
             ]
         },
 
-        // 登录页你自己已有
+        // 登录页
         { path: '/login', component: () => import('@/views/Login.vue') },
     ]
 })
