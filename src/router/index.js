@@ -10,7 +10,7 @@ import Person from '@/views/Person.vue'
 import Foods from '@/views/Foods.vue'
 import Order from '@/views/Order.vue'
 import User from '@/views/User.vue'
-
+import Chart from '@/views/Chart.vue'
 // 后台布局
 import MainLayout from '@/views/Manage.vue'
 
@@ -30,7 +30,8 @@ export default new Router({
             children: [
                 { path: 'foods', component: Foods },
                 { path: 'order', component: Order },
-                { path: 'user', component: User }
+                { path: 'user', component: User },
+                { path: 'chart', component: Chart }
             ]
         },
 
@@ -48,6 +49,7 @@ router.beforeEach((to, from, next) => {
     '/manage/user',
     '/manage/foods',
     '/manage/order',
+    '/manage/chart',
     '/person',
     '/pay'
   ]
