@@ -64,20 +64,7 @@
         >订单管理</el-menu-item>
       </el-submenu>
 
-      <el-submenu
-        v-if="incomeGroup"
-        index="income"
-      >
-        <template slot="title">销售额统计</template>
-        <el-menu-item
-          index="/manage/incomeChart"
-          v-if="menuFlags.incomeChartMenu"
-        >图表分析</el-menu-item>
-        <el-menu-item
-          index="/manage/incomeRank"
-          v-if="menuFlags.incomeRankMenu"
-        >收入排行榜</el-menu-item>
-      </el-submenu>
+      <el-menu-item index="/manage/chart">数据统计</el-menu-item>
 
     </el-submenu>
   </el-menu>
