@@ -1,0 +1,22 @@
+package com.example.ordersystem.service;
+
+import com.example.ordersystem.pojo.Comment;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Transactional(readOnly = true)
+public interface CommentService {
+    // 提交评价
+    @Transactional
+    Integer addComment(Comment comment);
+
+    // 按菜品查评价
+    List<Comment> getByDishesId(Integer dishesId);
+
+    // 按订单查评价
+    List<Comment> getByOrderId(Integer orderId);
+
+    // 我的评价
+    List<Comment> getMyComments(Integer userId);
+}
