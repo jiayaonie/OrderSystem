@@ -1,0 +1,28 @@
+package com.example.ordersystem.mapper;
+
+import com.example.ordersystem.pojo.Comment;
+import org.apache.ibatis.annotations.*;
+import java.util.List;
+
+@Mapper
+public interface CommentMapper {
+    // 提交评价
+    @Insert("INSERT INTO comments(user_id, order_id, dishes_id, content, score, create_time, status) " +
+            "VALUES(#{userId}, #{orderId}, #{dishesId}, #{content}, #{score}, NOW(), 1)")
+    Integer addComment(Comment comment);
+
+    // 根据菜品查评价
+    @Select("SELECT c.*, u.username, u.avatar, d.dishes_name FROM comments c " +
+            "LEFT JOIN users u ON c.user_id = u.id " +
+            "LEFT JOIN dishes d ON c.dishes_id = d.id " +
+            "WHERE c.dishes_id = #{dishesId} AND c.status = 1 ORDER BY c.create_time DESC")
+    List<Comment> selectByDishesId(Integer dishesId);
+
+    // 根据订单查评价
+    @Select("SELECT * FROM comments WHERE order_id = #{orderId}")
+    List<Comment> selectByOrderId(Integer orderId);
+
+    // 我的评价
+    @Select("SELECT * FROM comments WHERE user_id = #{userId}")
+    List<Comment> selectByUserId(Integer userId);
+}
