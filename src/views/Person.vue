@@ -33,6 +33,17 @@
         <el-form-item label="地址">
           <el-input v-model="form.address" autocomplete="off" :disabled="!editable"></el-input>
         </el-form-item>
+        <el-divider content-position="left">修改密码</el-divider>
+
+<el-form-item label="原密码">
+  <el-input v-model="pwdForm.oldPwd" type="password" placeholder="请输入原密码" :disabled="!editable"></el-input>
+</el-form-item>
+<el-form-item label="新密码">
+  <el-input v-model="pwdForm.newPwd" type="password" placeholder="请输入新密码" :disabled="!editable"></el2-input>
+</el-form-item>
+<el-form-item label="确认新密码">
+  <el-input v-model="pwdForm.confirmPwd" type="password" placeholder="再次输入新密码" :disabled="!editable"></el-input>
+</el-form-item>
         
         <!-- 按钮-->
         <div class="btn-group">
@@ -59,6 +70,11 @@ export default {
         phone: '',
         address: ''
       },
+      pwdForm: {
+      oldPwd: '',
+      newPwd: '',
+      confirmPwd: ''
+    },
       headers: {
         'Authorization': 'Bearer ' + localStorage.getItem('token') 
       },
@@ -71,24 +87,35 @@ export default {
     },
     handleAvatarSuccess(response) {
       this.form.avatarUrl = response.data.avatarUrl || response.data.avatar;
-      this.$message.success('头像上传成功'); // 新增友好提示
+      this.$message.success('头像上传成功'); // 友好提示
     },
     handleAvatarError(error) {
       this.$message.error('头像上传失败');
     },
     edit() {
       this.editable = !this.editable;
-      this.$message.info(this.editable ? '已进入编辑模式' : '已退出编辑模式'); // 新增提示
+      this.$message.info(this.editable ? '已进入编辑模式' : '已退出编辑模式'); // 提示
     },
-    save() {
-      if (!this.editable) {
-        return this.$message.warning('请先点击编辑按钮修改信息');
-      }
-      this.$message.success('信息保存成功');
-      this.editable = false; // 保存后退出编辑
-    },
+   save() {
+  if (!this.editable) {
+    return this.$message.warning('请先点击编辑按钮修改信息');
+  }
+
+  // 密码校验
+  if (this.pwdForm.newPwd) {
+    if (this.pwdForm.newPwd !== this.pwdForm.confirmPwd) {
+      return this.$message.error("两次密码不一致");
+    }
+    if (this.pwdForm.newPwd.length < 6) {
+      return this.$message.warning("密码不能少于6位");
+    }
+  }
+
+  this.$message.success("信息保存成功");
+  this.editable = false;
+},
     async begin() {
-      try { // 新增异常捕获，避免页面报错
+      try { // 异常捕获，避免页面报错
         let res = await this.$http.get('/user/token')
         console.log(res)
         if (res.code === 200) {
@@ -113,7 +140,6 @@ export default {
 </script>
 
 <style scoped>
-/* 全局背背景 */
 .person-container {
   background: #f6f2a8;
   min-height: 100vh;
@@ -129,7 +155,6 @@ export default {
   border: none;
 }
 
-/* 标题*/
 .title {
   text-align: center;
   margin-bottom: 30px;
@@ -149,7 +174,6 @@ export default {
   overflow: hidden;
 }
 
-/* 上传框hover*/
 .avatar-uploader .el-upload:hover {
   border-color: #e75c09;
 }
