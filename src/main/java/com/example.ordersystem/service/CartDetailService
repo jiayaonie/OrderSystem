@@ -1,0 +1,26 @@
+package com.example.ordersystem.service;
+
+import com.example.ordersystem.pojo.CartDetail;
+import com.example.ordersystem.pojo.Carts;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Transactional(readOnly = true)
+public interface CartDetailService {
+
+    List<CartDetail> queryBycartId(Integer id);
+
+    @Transactional
+    Integer addCart(CartDetail cartDetail);
+
+    List<CartDetail> queryCartList(List<Carts> cartList);
+
+    @Transactional
+    Integer reduceCart(Integer userId, Integer dishesId);
+
+    @Transactional
+    Integer reduceAllCart(Integer userId, List<CartDetail> cartDetailList);
+
+    Double getTotalPrice(List<CartDetail> cartDetailList);
+}
