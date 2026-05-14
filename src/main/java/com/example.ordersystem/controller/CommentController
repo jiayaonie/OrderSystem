@@ -1,0 +1,52 @@
+package com.example.ordersystem.controller;
+
+import com.example.ordersystem.pojo.Comment;
+import com.example.ordersystem.pojo.Result;
+import com.example.ordersystem.service.CommentService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@CrossOrigin
+@Slf4j
+@RequestMapping("/comment")
+public class CommentController {
+
+    @Autowired
+    private CommentService commentService;
+
+    // 新增评价
+    @PostMapping
+    public Result addComment(@RequestBody Comment comment){
+        log.info("新增评价信息：{}",comment);
+        Integer res = commentService.addComment(comment);
+        if(res > 0){
+            return new Result(null,"评价提交成功",200);
+        }
+        return new Result(null,"评价提交失败",401);
+    }
+
+    // 根据菜品id查评价
+    @GetMapping("/dishes/{dishesId}")
+    public Result getByDishesId(@PathVariable Integer dishesId){
+        List<Comment> list = commentService.getByDishesId(dishesId);
+        return new Result(list,"查询成功",200);
+    }
+
+    // 根据订单id查评价
+    @GetMapping("/order/{orderId}")
+    public Result getByOrderId(@PathVariable Integer orderId){
+        List<Comment> list = commentService.getByOrderId(orderId);
+        return new Result(list,"查询成功",200);
+    }
+
+    // 查询我的评价
+    @GetMapping("/my/{userId}")
+    public Result getMyComments(@PathVariable Integer userId){
+        List<Comment> list = commentService.getMyComments(userId);
+        return new Result(list,"查询成功",200);
+    }
+}
