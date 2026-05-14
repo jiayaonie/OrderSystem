@@ -1,5 +1,8 @@
 <template>
   <div class="container">
+    <!-- 全局加载动画 -->
+    <Loading :visible="loading" text="数据加载中..." />
+
     <div class="header">
       <h2>菜品管理</h2>
       <div class="header-right">
@@ -77,10 +80,16 @@
 </template>
 
 <script>
+import Loading from '@/components/Loading.vue'
+
 export default {
   name: "Foods",
+  components: {
+    Loading
+  },
   data() {
     return {
+      loading: false,
       searchName: "",
       currentPage: 1,
       pageSize: 6,
@@ -105,15 +114,20 @@ export default {
   },
   methods: {
     async loadData() {
-      const res = await this.$http.get("/food/list", {
-        params: {
-          name: this.searchName,
-          current: this.currentPage,
-          size: this.pageSize
-        }
-      });
-      this.list = res.data.records || [];
-      this.total = res.data.total || 0;
+      this.loading = true
+      try {
+        const res = await this.$http.get("/food/list", {
+          params: {
+            name: this.searchName,
+            current: this.currentPage,
+            size: this.pageSize
+          }
+        });
+        this.list = res.data.records || [];
+        this.total = res.data.total || 0;
+      } finally {
+        this.loading = false
+      }
     },
     handleSizeChange(val) {
       this.pageSize = val;
