@@ -64,7 +64,7 @@
 
       <div slot="footer" class="dialog-footer">
         <el-button @click="dialogFormVisible = false">取消</el-button>
-        <el-button type="primary" @click="save">确定</el-button>
+        <el-button type="primary" @click="save" :loading="btnLoading">确定</el-button>
       </div>
     </el-dialog>
 
@@ -131,6 +131,7 @@ export default {
   },
   data() {
     return {
+      btnLoading: false,
       loading: false,
       tableData: [],
       roleOptions: [
@@ -207,34 +208,39 @@ export default {
       this.load();
       this.$message.info('已重置搜索条件');
     },
-    async save() {
-      if (!this.user.username) {
-        return this.$message.warning('用户名不能为空');
-      }
-      if (!this.user.phone && this.dialogTitle === '新增用户') {
-        return this.$message.warning('电话不能为空');
-      }
+   async save() {
+  if (!this.user.username) {
+    return this.$message.warning('用户名不能为空');
+  }
+  if (!this.user.phone && this.dialogTitle === '新增用户') {
+    return this.$message.warning('电话不能为空');
+  }
 
-      try {
-        let res;
-        if (this.dialogTitle === '新增用户') {
-          res = await this.$http.post('/user', this.user);
-        } else {
-          res = await this.$http.put(`/user/${this.user.id}`, this.user);
-        }
+  // 开启按钮 loading
+  this.btnLoading = true;
 
-        if (res.code === 200) {
-          this.$message.success(this.dialogTitle === '新增用户' ? "新增成功" : "编辑成功");
-          this.dialogFormVisible = false;
-          this.load();
-        } else {
-          this.$message.error(res.msg || (this.dialogTitle === '新增用户' ? '新增失败' : '编辑失败'));
-        }
-      } catch (error) {
-        this.$message.error('网络异常，操作失败');
-        console.error('保存用户失败：', error);
-      }
-    },
+  try {
+    let res;
+    if (this.dialogTitle === '新增用户') {
+      res = await this.$http.post('/user', this.user);
+    } else {
+      res = await this.$http.put(`/user/${this.user.id}`, this.user);
+    }
+
+    if (res.code === 200) {
+      this.$message.success(this.dialogTitle === '新增用户' ? "新增成功" : "编辑成功");
+      this.dialogFormVisible = false;
+      this.load();
+    } else {
+      this.$message.error(res.msg || (this.dialogTitle === '新增用户' ? '新增失败' : '编辑失败'));
+    }
+  } catch (error) {
+    this.$message.error('网络异常，操作失败');
+    console.error('保存用户失败：', error);
+  } finally {
+    this.btnLoading = false;
+  }
+},
     handleAdd() {
       this.dialogTitle = '新增用户';
       this.dialogFormVisible = true;
