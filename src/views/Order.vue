@@ -24,6 +24,17 @@
         <el-option label="已支付" value="1"></el-option>
         <el-option label="未支付" value="0"></el-option>
       </el-select>
+      <!--时间筛选组件 -->
+     <el-date-picker
+    v-model="dateRange"
+    type="daterange"
+    range-separator="至"
+    start-placeholder="开始日期"
+    end-placeholder="结束日期"
+    style="margin-left: 10px; width: 260px"
+    value-format="yyyy-MM-dd"
+    format="yyyy-MM-dd"
+    ></el-date-picker>
 
       <el-button type="success" @click="loadData">搜索</el-button>
       <el-button @click="reset">重置</el-button>
@@ -121,6 +132,7 @@ export default {
     return {
       searchText: "",
       payStatus: "",
+      dateRange: [], 
       pageNum: 1,
       pageSize: 8,
       total: 0,
@@ -143,10 +155,14 @@ export default {
   methods: {
     // 加载订单列表
     async loadData() {
+      let startTime = this.dateRange[0] || '';
+      let endTime = this.dateRange[1] || '';
       let res = await this.$http.get("/order/list", {
         params: {
           name: this.searchText,
           payStatus: this.payStatus,
+          startTime: startTime, 
+      endTime: endTime,    
           current: this.pageNum,
           size: this.pageSize
         }
@@ -169,6 +185,7 @@ export default {
     reset() {
       this.searchText = "";
       this.payStatus = "";
+      this.dateRange = [];
       this.pageNum = 1;
       this.loadData();
     },
