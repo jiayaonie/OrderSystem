@@ -1,6 +1,8 @@
 // 点餐系统项目入口文件
 // 编写人：聂嘉瑶
 import Vue from 'vue'
+import request from './utils/request'
+Vue.prototype.$http = request
 import App from './App.vue'
 import router from './router'
 
