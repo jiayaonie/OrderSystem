@@ -11,12 +11,14 @@ import Foods from '@/views/Foods.vue'
 import Order from '@/views/Order.vue'
 import User from '@/views/User.vue'
 import Chart from '@/views/Chart.vue'
+
 // 后台布局
 import MainLayout from '@/views/Manage.vue'
 
 Vue.use(Router)
 
-export default new Router({
+// 1. 先定义 router 变量（你原来缺少这个！）
+const router = new Router({
     routes: [
         // 前台
         { path: '/', name: 'Front', component: Front },
@@ -39,6 +41,7 @@ export default new Router({
         { path: '/login', component: () => import('@/views/Login.vue') },
     ]
 })
+
 // 路由守卫：未登录不能进后台、个人中心
 router.beforeEach((to, from, next) => {
   const token = localStorage.getItem('token')
@@ -61,3 +64,6 @@ router.beforeEach((to, from, next) => {
     next()
   }
 })
+
+// 最后导出 router
+export default router
