@@ -1,6 +1,9 @@
 <template>
   <!-- 外层容器-->
   <div class="user-container">
+    <!-- 全局加载动画 -->
+    <Loading :visible="loading" text="用户数据加载中..." />
+
     <!-- 搜索&按钮栏卡片 -->
     <div class="search-card">
       <!-- 搜索栏 -->
@@ -119,10 +122,16 @@
 </template>
 
 <script>
+import Loading from '@/components/Loading.vue'
+
 export default {
   name: "User",
+  components: {
+    Loading
+  },
   data() {
     return {
+      loading: false,
       tableData: [],
       roleOptions: [
         { value: 1, label: '管理员' },
@@ -155,6 +164,7 @@ export default {
       this.load();
     },
     async load() {
+      this.loading = true
       try {
         let res = await this.$http.get(`/users/current/${this.currentPage}/size/${this.pageSize}`);
         if (res.code === 200) {
@@ -168,9 +178,12 @@ export default {
       } catch (error) {
         this.$message.error('网络异常，获取用户列表失败');
         console.error('加载用户列表失败：', error);
+      } finally {
+        this.loading = false
       }
     },
     async search() {
+      this.loading = true
       try {
         let res = await this.$http.post(`/users/current/${this.currentPage}/size/${this.pageSize}`, {
           username: this.searchParams.username
@@ -184,6 +197,8 @@ export default {
       } catch (error) {
         this.$message.error('网络异常，查询失败');
         console.error('搜索用户失败：', error);
+      } finally {
+        this.loading = false
       }
     },
     reload() {
@@ -193,7 +208,6 @@ export default {
       this.$message.info('已重置搜索条件');
     },
     async save() {
-      // 简单表单校验
       if (!this.user.username) {
         return this.$message.warning('用户名不能为空');
       }
@@ -224,10 +238,9 @@ export default {
     handleAdd() {
       this.dialogTitle = '新增用户';
       this.dialogFormVisible = true;
-      // 初始化默认值
       this.user = {
-        admin: 0, // 默认普通用户
-        sex: 1    // 默认男
+        admin: 0,
+        sex: 1
       };
     },
     handleEdit(row) {
@@ -251,7 +264,6 @@ export default {
           this.$message.error(res.msg || '删除失败');
         }
       } catch (error) {
-        // 取消删除时不提示
         if (error !== 'cancel') {
           this.$message.error('删除失败');
           console.error('删除用户失败：', error);
@@ -263,14 +275,12 @@ export default {
 </script>
 
 <style scoped>
-/* 全局背景：统一项目暖黄色 */
 .user-container {
   background: #f6f2a8;
   min-height: 100vh;
   padding: 15px;
 }
 
-/* 搜索卡片：统一风格 */
 .search-card {
   background: #fff;
   padding: 15px;
@@ -279,7 +289,6 @@ export default {
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-/* 表格卡片：统一风格 */
 .table-card {
   background: #fff;
   padding: 15px;
@@ -287,7 +296,6 @@ export default {
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
 
-/* 按钮配色：统一主题橙黄色 */
 .el-button--primary {
   background-color: #e75c09;
   border-color: #e75c09;
@@ -297,7 +305,6 @@ export default {
   border-color: #d15008;
 }
 
-/* 状态标签配色优化 */
 .el-tag--primary {
   background-color: #e75c09;
   border-color: #e75c09;
