@@ -1,9 +1,7 @@
 <template>
   <div class="container">
-    <!-- 全局加载动画 -->
     <Loading :visible="loading" text="订单数据加载中..." />
 
-    <!-- 顶部标题栏（和项目统一） -->
     <div class="header">
       <h2>订单管理</h2>
       <div class="header-right">
@@ -11,7 +9,6 @@
       </div>
     </div>
 
-    <!-- 搜索区域 -->
     <div class="search-box">
       <el-input
         v-model="searchText"
@@ -43,7 +40,6 @@
       <el-button @click="reset">重置</el-button>
     </div>
 
-    <!-- 订单表格 -->
     <div class="table-box">
       <el-table :data="list" border stripe>
         <el-table-column label="订单ID" prop="id" width="100" />
@@ -71,12 +67,11 @@
           <template slot-scope="scope">
             <el-button size="mini" type="primary" @click="showDetail(scope.row)">详情</el-button>
             <el-button size="mini" type="success" @click="changeStatus(scope.row)">改状态</el-button>
-            <el-button size="mini" type="danger" @click="delOrder(scope.row.id)">删除</el-button>
+            <el-button size="mini" type="danger" @click="delOrder(scope.row.id)" :loading="delLoading">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
 
-      <!-- 分页 -->
       <el-pagination
         style="margin-top: 15px; text-align: right"
         @size-change="handleSizeChange"
@@ -88,7 +83,6 @@
       />
     </div>
 
-    <!-- 订单详情弹窗 -->
     <el-dialog title="订单详情" :visible.sync="detailVisible" width="600px">
       <div v-if="currentOrder">
         <p><b>订单号：</b> {{ currentOrder.orderNo }}</p>
@@ -108,7 +102,6 @@
       </div>
     </el-dialog>
 
-    <!-- 修改订单状态弹窗 -->
     <el-dialog title="修改订单状态" :visible.sync="statusVisible" width="400px">
       <el-form :model="currentOrder">
         <el-form-item label="订单状态">
@@ -122,7 +115,7 @@
       </el-form>
       <div slot="footer">
         <el-button @click="statusVisible = false">取消</el-button>
-        <el-button type="primary" @click="saveStatus">确定</el-button>
+        <el-button type="primary" @click="saveStatus" :loading="statusLoading">确定</el-button>
       </div>
     </el-dialog>
   </div>
@@ -133,12 +126,12 @@ import Loading from '@/components/Loading.vue'
 
 export default {
   name: "Order",
-  components: {
-    Loading
-  },
+  components: { Loading },
   data() {
     return {
       loading: false,
+      delLoading: false,
+      statusLoading: false,
       searchText: "",
       payStatus: "",
       dateRange: [],
@@ -211,20 +204,33 @@ export default {
     },
 
     async saveStatus() {
-      await this.$http.put("/order/updateStatus", {
-        id: this.currentOrder.id,
-        orderStatus: this.currentOrder.orderStatus
-      });
-      this.$message.success("状态修改成功");
-      this.statusVisible = false;
-      this.loadData();
+      this.statusLoading = true
+      try {
+        await this.$http.put("/order/updateStatus", {
+          id: this.currentOrder.id,
+          orderStatus: this.currentOrder.orderStatus
+        });
+        this.$message.success("状态修改成功");
+        this.statusVisible = false;
+        this.loadData();
+      } catch (e) {
+        this.$message.error("操作失败")
+      } finally {
+        this.statusLoading = false
+      }
     },
 
     async delOrder(id) {
-      await this.$confirm("确定删除该订单？");
-      await this.$http.delete("/order/" + id);
-      this.$message.success("删除成功");
-      this.loadData();
+      try {
+        await this.$confirm("确定删除该订单？");
+        this.delLoading = true
+        await this.$http.delete("/order/" + id);
+        this.$message.success("删除成功");
+        this.loadData();
+      } catch (e) {
+      } finally {
+        this.delLoading = false
+      }
     },
 
     getStatusTag(val) {
