@@ -1,5 +1,8 @@
 <template>
   <div class="container">
+    <!-- 全局加载动画 -->
+    <Loading :visible="loading" text="订单数据加载中..." />
+
     <!-- 顶部标题栏（和项目统一） -->
     <div class="header">
       <h2>订单管理</h2>
@@ -24,17 +27,17 @@
         <el-option label="已支付" value="1"></el-option>
         <el-option label="未支付" value="0"></el-option>
       </el-select>
-      <!--时间筛选组件 -->
-     <el-date-picker
-    v-model="dateRange"
-    type="daterange"
-    range-separator="至"
-    start-placeholder="开始日期"
-    end-placeholder="结束日期"
-    style="margin-left: 10px; width: 260px"
-    value-format="yyyy-MM-dd"
-    format="yyyy-MM-dd"
-    ></el-date-picker>
+
+      <el-date-picker
+        v-model="dateRange"
+        type="daterange"
+        range-separator="至"
+        start-placeholder="开始日期"
+        end-placeholder="结束日期"
+        style="margin-left: 10px; width: 260px"
+        value-format="yyyy-MM-dd"
+        format="yyyy-MM-dd"
+      ></el-date-picker>
 
       <el-button type="success" @click="loadData">搜索</el-button>
       <el-button @click="reset">重置</el-button>
@@ -126,13 +129,19 @@
 </template>
 
 <script>
+import Loading from '@/components/Loading.vue'
+
 export default {
   name: "Order",
+  components: {
+    Loading
+  },
   data() {
     return {
+      loading: false,
       searchText: "",
       payStatus: "",
-      dateRange: [], 
+      dateRange: [],
       pageNum: 1,
       pageSize: 8,
       total: 0,
@@ -140,7 +149,6 @@ export default {
       detailVisible: false,
       statusVisible: false,
       currentOrder: null,
-      // 模拟订单状态
       orderStatusList: [
         { value: 0, text: "待接单", type: "info" },
         { value: 1, text: "制作中", type: "primary" },
@@ -153,25 +161,28 @@ export default {
     this.loadData();
   },
   methods: {
-    // 加载订单列表
     async loadData() {
-      let startTime = this.dateRange[0] || '';
-      let endTime = this.dateRange[1] || '';
-      let res = await this.$http.get("/order/list", {
-        params: {
-          name: this.searchText,
-          payStatus: this.payStatus,
-          startTime: startTime, 
-      endTime: endTime,    
-          current: this.pageNum,
-          size: this.pageSize
-        }
-      });
-      this.list = res.data.records || [];
-      this.total = res.data.total || 0;
+      this.loading = true
+      try {
+        let startTime = this.dateRange[0] || '';
+        let endTime = this.dateRange[1] || '';
+        let res = await this.$http.get("/order/list", {
+          params: {
+            name: this.searchText,
+            payStatus: this.payStatus,
+            startTime: startTime,
+            endTime: endTime,
+            current: this.pageNum,
+            size: this.pageSize
+          }
+        });
+        this.list = res.data.records || [];
+        this.total = res.data.total || 0;
+      } finally {
+        this.loading = false
+      }
     },
 
-    // 分页
     handleSizeChange(val) {
       this.pageSize = val;
       this.loadData();
@@ -181,7 +192,6 @@ export default {
       this.loadData();
     },
 
-    // 重置
     reset() {
       this.searchText = "";
       this.payStatus = "";
@@ -190,19 +200,16 @@ export default {
       this.loadData();
     },
 
-    // 查看详情
     showDetail(row) {
       this.currentOrder = row;
       this.detailVisible = true;
     },
 
-    // 修改状态
     changeStatus(row) {
       this.currentOrder = { ...row };
       this.statusVisible = true;
     },
 
-    // 保存状态
     async saveStatus() {
       await this.$http.put("/order/updateStatus", {
         id: this.currentOrder.id,
@@ -213,7 +220,6 @@ export default {
       this.loadData();
     },
 
-    // 删除订单
     async delOrder(id) {
       await this.$confirm("确定删除该订单？");
       await this.$http.delete("/order/" + id);
@@ -221,7 +227,6 @@ export default {
       this.loadData();
     },
 
-    // 状态标签
     getStatusTag(val) {
       let obj = this.orderStatusList.find(item => item.value == val);
       return obj || { text: "未知", type: "info" };
