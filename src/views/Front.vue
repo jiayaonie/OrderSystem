@@ -37,7 +37,6 @@
             </div>
             <div class="name">{{item.dishesName}}</div>
             <div class="price">¥{{item.price}}</div>
-            <!-- 新增：数量控制按钮 -->
             <div class="count-control">
               <el-button size="mini" type="default" @click="decreaseCount(item)" :disabled="item.count <= 1">-</el-button>
               <span>{{item.count || 1}}</span>
@@ -55,7 +54,6 @@
       <div v-else>
         <div class="cart-item" v-for="(item,idx) in cart" :key="idx">
           <span>{{item.dishesName}}</span>
-          <!-- 购物车内新增数量控制 -->
           <div class="cart-count">
             <el-button type="text" size="mini" @click="changeCartCount(idx, -1)" :disabled="item.num <= 1">-</el-button>
             <span>x{{item.num}}</span>
@@ -155,36 +153,30 @@ export default {
           item.dishesName.includes(this.searchText)
       );
     },
-    // 新增：点餐页减少菜品数量
     decreaseCount(item) {
       if (item.count > 1) {
         item.count--;
       }
     },
-    // 新增：点餐页增加菜品数量
     increaseCount(item) {
       item.count++;
     },
     addCart(item) {
       let has = this.cart.find(v => v.dishesName === item.dishesName);
       if (has) {
-        // 加入购物车时累加选择的数量
         has.num += item.count;
       } else {
         this.cart.push({ ...item, num: item.count });
       }
-      // 加入购物车后重置菜品数量为1
       item.count = 1;
       this.$message.success("加入购物车成功");
     },
     openCart() {
       this.showCart = true;
     },
-    // 新增：购物车内修改菜品数量
     changeCartCount(idx, num) {
       let item = this.cart[idx];
       item.num += num;
-      // 数量小于1则删除该菜品
       if (item.num < 1) {
         this.delCart(idx);
       }
@@ -213,14 +205,38 @@ export default {
 .right-content { flex: 1; background: #fdfac4; border-radius: 8px; padding: 20px; }
 .search-box { display: flex; gap: 15px; margin-bottom: 20px; }
 .food-list { display: flex; flex-wrap: wrap; gap: 20px; }
-.food-item { width: 220px; background: #fff; border-radius: 8px; text-align: center; overflow: hidden; padding-bottom: 10px; }
-.img-box img { width: 100%; height: 140px; object-fit: cover; }
+
+/* 卡片基础样式 + 悬浮动画 */
+.food-item {
+  width: 220px;
+  background: #fff;
+  border-radius: 8px;
+  text-align: center;
+  overflow: hidden;
+  padding-bottom: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.food-item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* 图片动画 */
+.img-box img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.food-item:hover .img-box img {
+  transform: scale(1.08);
+}
+
 .name { margin: 8px 0; font-weight: bold; }
 .price { color: #e75c09; font-weight: bold; margin-bottom: 8px; }
-/* 新增：数量控制样式 */
 .count-control { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px; }
 .cart-item { display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee; align-items: center; }
-/* 新增：购物车数量控制样式 */
 .cart-count { display: flex; align-items: center; gap: 5px; }
 .footer { text-align: center; padding: 20px; background: #fdfac4; margin-top: 20px; font-size: 14px; color: #666; border-radius: 8px; }
 </style>
