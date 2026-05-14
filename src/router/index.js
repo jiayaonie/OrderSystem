@@ -38,3 +38,24 @@ export default new Router({
         { path: '/login', component: () => import('@/views/Login.vue') },
     ]
 })
+// 路由守卫：未登录不能进后台、个人中心
+router.beforeEach((to, from, next) => {
+  const token = localStorage.getItem('token')
+
+  // 必须登录才能进
+  const needLogin = [
+    '/manage',
+    '/manage/user',
+    '/manage/foods',
+    '/manage/order',
+    '/person',
+    '/pay'
+  ]
+
+  if (needLogin.includes(to.path) && !token) {
+    alert('请先登录！')
+    next('/login')
+  } else {
+    next()
+  }
+})
