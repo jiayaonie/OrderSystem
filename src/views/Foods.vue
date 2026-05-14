@@ -1,6 +1,5 @@
 <template>
   <div class="container">
-    <!-- 全局加载动画 -->
     <Loading :visible="loading" text="数据加载中..." />
 
     <div class="header">
@@ -34,7 +33,7 @@
           <el-table-column label="操作" width="180">
             <template slot-scope="scope">
               <el-button size="mini" type="primary" @click="edit(scope.row)">编辑</el-button>
-              <el-button size="mini" type="danger" @click="del(scope.row.id)">删除</el-button>
+              <el-button size="mini" type="danger" @click="del(scope.row.id)" :loading="delLoading">删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -51,7 +50,6 @@
       </div>
     </div>
 
-    <!-- 新增/编辑弹窗 -->
     <el-dialog :title="isEdit ? '编辑菜品' : '新增菜品'" :visible.sync="dialogVisible" width="500px">
       <el-form :model="form" :rules="rules" ref="formRef" label-width="80px">
         <el-form-item label="菜品名称" prop="dishesName">
@@ -73,7 +71,7 @@
       </el-form>
       <div slot="footer">
         <el-button @click="dialogVisible = false">取消</el-button>
-        <el-button type="primary" @click="submit">确定</el-button>
+        <el-button type="primary" @click="submit" :loading="btnLoading">确定</el-button>
       </div>
     </el-dialog>
   </div>
@@ -84,12 +82,12 @@ import Loading from '@/components/Loading.vue'
 
 export default {
   name: "Foods",
-  components: {
-    Loading
-  },
+  components: { Loading },
   data() {
     return {
       loading: false,
+      btnLoading: false,
+      delLoading: false,
       searchName: "",
       currentPage: 1,
       pageSize: 6,
@@ -156,22 +154,36 @@ export default {
     async submit() {
       this.$refs.formRef.validate(async valid => {
         if (!valid) return;
-        if (this.isEdit) {
-          await this.$http.put("/food/update", this.form);
-          this.$message.success("修改成功");
-        } else {
-          await this.$http.post("/food/add", this.form);
-          this.$message.success("新增成功");
+
+        this.btnLoading = true;
+        try {
+          if (this.isEdit) {
+            await this.$http.put("/food/update", this.form);
+            this.$message.success("修改成功");
+          } else {
+            await this.$http.post("/food/add", this.form);
+            this.$message.success("新增成功");
+          }
+          this.dialogVisible = false;
+          this.loadData();
+        } catch (e) {
+          this.$message.error("操作失败");
+        } finally {
+          this.btnLoading = false;
         }
-        this.dialogVisible = false;
-        this.loadData();
       });
     },
     async del(id) {
-      await this.$confirm("是否删除该菜品？", "提示");
-      await this.$http.delete("/food/delete/" + id);
-      this.$message.success("删除成功");
-      this.loadData();
+      try {
+        await this.$confirm("是否删除该菜品？", "提示");
+        this.delLoading = true;
+        await this.$http.delete("/food/delete/" + id);
+        this.$message.success("删除成功");
+        this.loadData();
+      } catch (e) {
+      } finally {
+        this.delLoading = false;
+      }
     }
   }
 };
