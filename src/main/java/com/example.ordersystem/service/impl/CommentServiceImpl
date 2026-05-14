@@ -1,0 +1,42 @@
+package com.example.ordersystem.service.impl;
+
+import com.example.ordersystem.mapper.CommentMapper;
+import com.example.ordersystem.pojo.Comment;
+import com.example.ordersystem.service.CommentService;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Slf4j
+@Service
+@Transactional(readOnly = true)
+public class CommentServiceImpl implements CommentService {
+
+    @Autowired
+    private CommentMapper commentMapper;
+
+    @Override
+    @Transactional
+    public Integer addComment(Comment comment) {
+        log.info("用户提交评价：{}", comment);
+        return commentMapper.addComment(comment);
+    }
+
+    @Override
+    public List<Comment> getByDishesId(Integer dishesId) {
+        return commentMapper.selectByDishesId(dishesId);
+    }
+
+    @Override
+    public List<Comment> getByOrderId(Integer orderId) {
+        return commentMapper.selectByOrderId(orderId);
+    }
+
+    @Override
+    public List<Comment> getMyComments(Integer userId) {
+        return commentMapper.selectByUserId(userId);
+    }
+}
