@@ -17,33 +17,73 @@ import MainLayout from '@/views/Manage.vue'
 
 Vue.use(Router)
 
-// 1. 先定义 router 变量（你原来缺少这个！）
+// 定义 router 变量
 const router = new Router({
     routes: [
         // 前台
-        { path: '/', name: 'Front', component: Front },
-        { path: '/pay', name: 'Pay', component: Pay },
-        { path: '/person', name: 'Person', component: Person },
+        { 
+          path: '/', 
+          name: 'Front', 
+          component: Front,
+          meta: { title: '校园点餐系统-首页' }
+        },
+        { 
+          path: '/pay', 
+          name: 'Pay', 
+          component: Pay,
+          meta: { title: '校园点餐系统-支付页面' }
+        },
+        { 
+          path: '/person', 
+          name: 'Person', 
+          component: Person,
+          meta: { title: '校园点餐系统-个人中心' }
+        },
 
         // 后台布局
         {
             path: '/manage',
             component: MainLayout,
+            meta: { title: '校园点餐系统-后台管理' },
             children: [
-                { path: 'foods', component: Foods },
-                { path: 'order', component: Order },
-                { path: 'user', component: User },
-                { path: 'chart', component: Chart }
+                { 
+                  path: 'foods', 
+                  component: Foods,
+                  meta: { title: '后台-菜品管理' }
+                },
+                { 
+                  path: 'order', 
+                  component: Order,
+                  meta: { title: '后台-订单管理' }
+                },
+                { 
+                  path: 'user', 
+                  component: User,
+                  meta: { title: '后台-用户管理' }
+                },
+                { 
+                  path: 'chart', 
+                  component: Chart,
+                  meta: { title: '后台-数据统计' }
+                }
             ]
         },
 
         // 登录页
-        { path: '/login', component: () => import('@/views/Login.vue') },
+        { 
+          path: '/login', 
+          component: () => import('@/views/Login.vue'),
+          meta: { title: '校园点餐系统-登录' }
+        },
     ]
 })
 
 // 路由守卫：未登录不能进后台、个人中心
 router.beforeEach((to, from, next) => {
+  if (to.meta.title) {
+    document.title = to.meta.title
+  }
+
   const token = localStorage.getItem('token')
 
   // 必须登录才能进
