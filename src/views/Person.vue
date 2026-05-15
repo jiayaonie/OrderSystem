@@ -33,17 +33,18 @@
         <el-form-item label="地址">
           <el-input v-model="form.address" autocomplete="off" :disabled="!editable"></el-input>
         </el-form-item>
+        
         <el-divider content-position="left">修改密码</el-divider>
 
-<el-form-item label="原密码">
-  <el-input v-model="pwdForm.oldPwd" type="password" placeholder="请输入原密码" :disabled="!editable"></el-input>
-</el-form-item>
-<el-form-item label="新密码">
-  <el-input v-model="pwdForm.newPwd" type="password" placeholder="请输入新密码" :disabled="!editable"></el2-input>
-</el-form-item>
-<el-form-item label="确认新密码">
-  <el-input v-model="pwdForm.confirmPwd" type="password" placeholder="再次输入新密码" :disabled="!editable"></el-input>
-</el-form-item>
+        <el-form-item label="原密码">
+          <el-input v-model="pwdForm.oldPwd" type="password" placeholder="请输入原密码" :disabled="!editable"></el-input>
+        </el-form-item>
+        <el-form-item label="新密码">
+          <el-input v-model="pwdForm.newPwd" type="password" placeholder="请输入新密码" :disabled="!editable"></el-input>
+        </el-form-item>
+        <el-form-item label="确认新密码">
+          <el-input v-model="pwdForm.confirmPwd" type="password" placeholder="再次输入新密码" :disabled="!editable"></el-input>
+        </el-form-item>
         
         <!-- 按钮-->
         <div class="btn-group">
@@ -57,8 +58,6 @@
 </template>
 
 <script>
-import axios from 'axios';
-
 export default {
   name: "Person",
   data() {
@@ -71,10 +70,10 @@ export default {
         address: ''
       },
       pwdForm: {
-      oldPwd: '',
-      newPwd: '',
-      confirmPwd: ''
-    },
+        oldPwd: '',
+        newPwd: '',
+        confirmPwd: ''
+      },
       headers: {
         'Authorization': 'Bearer ' + localStorage.getItem('token') 
       },
@@ -87,37 +86,35 @@ export default {
     },
     handleAvatarSuccess(response) {
       this.form.avatarUrl = response.data.avatarUrl || response.data.avatar;
-      this.$message.success('头像上传成功'); // 友好提示
+      this.$message.success('头像上传成功');
     },
-    handleAvatarError(error) {
+    handleAvatarError() {
       this.$message.error('头像上传失败');
     },
     edit() {
       this.editable = !this.editable;
-      this.$message.info(this.editable ? '已进入编辑模式' : '已退出编辑模式'); // 提示
+      this.$message.info(this.editable ? '已进入编辑模式' : '已退出编辑模式');
     },
-   save() {
-  if (!this.editable) {
-    return this.$message.warning('请先点击编辑按钮修改信息');
-  }
+    save() {
+      if (!this.editable) {
+        return this.$message.warning('请先点击编辑按钮修改信息');
+      }
 
-  // 密码校验
-  if (this.pwdForm.newPwd) {
-    if (this.pwdForm.newPwd !== this.pwdForm.confirmPwd) {
-      return this.$message.error("两次密码不一致");
-    }
-    if (this.pwdForm.newPwd.length < 6) {
-      return this.$message.warning("密码不能少于6位");
-    }
-  }
+      if (this.pwdForm.newPwd) {
+        if (this.pwdForm.newPwd !== this.pwdForm.confirmPwd) {
+          return this.$message.error("两次密码不一致");
+        }
+        if (this.pwdForm.newPwd.length < 6) {
+          return this.$message.warning("密码不能少于6位");
+        }
+      }
 
-  this.$message.success("信息保存成功");
-  this.editable = false;
-},
+      this.$message.success("信息保存成功");
+      this.editable = false;
+    },
     async begin() {
-      try { // 异常捕获，避免页面报错
+      try {
         let res = await this.$http.get('/user/token')
-        console.log(res)
         if (res.code === 200) {
           this.form = res.data
           this.form.username = res.data.username;
@@ -129,7 +126,6 @@ export default {
         }
       } catch (error) {
         this.$message.error('获取个人信息失败，请重试');
-        console.error('获取信息失败：', error);
       }
     }
   },
@@ -140,21 +136,25 @@ export default {
 </script>
 
 <style scoped>
+/* 全局统一*/
 .person-container {
   background: #f6f2a8;
   min-height: 100vh;
   padding: 20px 0;
 }
 
+/* 卡片样式 */
 .card {
   width: 500px;
   margin: 80px auto;
   padding: 30px;
-  border-radius: 10px; 
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  background: #fdfac4;
   border: none;
 }
 
+/* 标题主题色 */
 .title {
   text-align: center;
   margin-bottom: 30px;
@@ -162,10 +162,10 @@ export default {
   color: #e75c09;
 }
 
+/* 头像上传 */
 .avatar-uploader {
   padding-bottom: 10px;
 }
-
 .avatar-uploader .el-upload {
   border: 1px dashed #d9d9d9;
   border-radius: 6px;
@@ -173,11 +173,9 @@ export default {
   position: relative;
   overflow: hidden;
 }
-
 .avatar-uploader .el-upload:hover {
   border-color: #e75c09;
 }
-
 .avatar-uploader-icon {
   font-size: 28px;
   color: #8c939d;
@@ -186,25 +184,25 @@ export default {
   line-height: 138px;
   text-align: center;
 }
-
 .avatar {
   width: 138px;
   height: 138px;
   display: block;
-  border-radius: 8px; 
+  border-radius: 8px;
 }
 
-/* 按钮组*/
+/* 按钮组统一主题 */
 .btn-group {
   text-align: center;
   margin-top: 20px;
 }
 .btn-group .el-button {
-  margin: 0 10px; 
-  background-color: #e75c09; 
+  margin: 0 10px;
+  background-color: #e75c09;
   border-color: #e75c09;
 }
 .btn-group .el-button:hover {
   background-color: #d15008;
+  border-color: #d15008;
 }
 </style>
