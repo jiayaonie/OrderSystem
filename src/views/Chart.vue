@@ -1,15 +1,15 @@
 <template>
   <div class="chart-container">
     <div class="chart-card">
-      <h3>📈 日销售额趋势</h3>
+      <h3>日销售额趋势</h3>
       <div id="lineChart" style="width:100%;height:300px;"></div>
     </div>
     <div class="chart-card">
-      <h3>🍽️ 菜品销量分布</h3>
+      <h3>菜品销量分布</h3>
       <div id="pieChart" style="width:100%;height:300px;"></div>
     </div>
     <div class="chart-card">
-      <h3>📊 日订单量统计</h3>
+      <h3>日订单量统计</h3>
       <div id="barChart" style="width:100%;height:300px;"></div>
     </div>
   </div>
@@ -26,7 +26,6 @@ export default {
     this.initBarChart()
   },
   methods: {
-    // 日销售额折线图
     initLineChart() {
       const lineChart = echarts.init(document.getElementById('lineChart'))
       lineChart.setOption({
@@ -50,7 +49,6 @@ export default {
       })
     },
 
-    // 菜品销量饼图
     initPieChart() {
       const pieChart = echarts.init(document.getElementById('pieChart'))
       pieChart.setOption({
@@ -61,9 +59,7 @@ export default {
           radius: ['40%', '70%'],
           avoidLabelOverlap: false,
           label: { show: false, position: 'center' },
-          emphasis: {
-            label: { show: true, fontSize: 16, fontWeight: 'bold' }
-          },
+          emphasis: { label: { show: true, fontSize: 16, fontWeight: 'bold' } },
           labelLine: { show: false },
           data: [
             { value: 1048, name: '特色小炒', itemStyle: { color: '#e75c09' } },
@@ -76,16 +72,12 @@ export default {
       })
     },
 
-    // 日订单量柱状图
     initBarChart() {
       const barChart = echarts.init(document.getElementById('barChart'))
       barChart.setOption({
         tooltip: { trigger: 'axis' },
         grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
-        xAxis: {
-          type: 'category',
-          data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-        },
+        xAxis: { type: 'category', data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'] },
         yAxis: { type: 'value' },
         series: [{
           name: '订单量',
@@ -112,12 +104,11 @@ export default {
   grid-template-columns: 1fr 1fr;
   gap: 20px;
 }
-/* 让第三个图表自动占满一行 */
 .chart-card:last-child {
   grid-column: 1 / -1;
 }
 .chart-card {
-  background: #fff;
+  background: #fdfac4 !important;
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 2px 8px rgba(0,0,0,0.08);

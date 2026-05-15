@@ -24,6 +24,9 @@ body {
 button {
   border-radius: 6px; 
 }
+.el-table__row:hover td {
+  background-color: #fdfac4 !important;
+}
 
 input {
   border-radius: 6px;
