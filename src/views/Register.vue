@@ -2,7 +2,7 @@
  * 用户注册页面
 -->
 <template>
-  <div class="register-index" :style="backgroundDiv">
+  <div class="register-index">
     <div class="register-window-index">
       <div class="title">
         <b><img src="../assets/logo.png" style="width: 40px; position: relative; top: 13px; right: 6px">
@@ -29,12 +29,12 @@
           </el-form-item>
 
           <!-- 密码 -->
-          <el-form-item label="密码" style="margin-top:20px">
+          <el-form-item label="密码">
             <el-input v-model.trim="user.password" show-password placeholder="请输入密码"></el-input>
           </el-form-item>
 
           <!-- 确认密码 -->
-          <el-form-item label="确认密码" style="margin-top:20px">
+          <el-form-item label="确认密码">
             <el-input v-model.trim="user.confirmPassword" show-password placeholder="请确认密码"></el-input>
           </el-form-item>
 
@@ -64,12 +64,7 @@ export default {
         password: "",
         confirmPassword: "",
         role: "student"
-      },
-      backgroundDiv: {
-        backgroundImage: "url(" + require("../assets/img/login_back.png") + ")",
-        backgroundRepeat: "no-repeat",
-        backgroundSize: "100% 100%",
-      },
+      }
     };
   },
   methods: {
@@ -91,40 +86,43 @@ export default {
       }
 
       try {
-    let submitData = {
-      username: this.user.username,
-      password: this.user.password
-    };
-    let res = await this.$http.post('/register', submitData);
+        let submitData = {
+          username: this.user.username,
+          password: this.user.password,
+          role: this.user.role
+        };
+        let res = await this.$http.post('http://localhost:8080/register', submitData);
 
-    // 处理正常返回
-    if (res && res.code === 200) {
-      this.$message.success("注册成功！");
-      this.$router.push("/login");
-    } else {
-      // 提示用户名重复
-      this.$message.warning("用户名已存在，请更换其他用户名！");
+        if (res.data.code === 200) {
+          this.$message.success("注册成功！");
+          this.$router.push("/login");
+        } else {
+          this.$message.error(res.data.msg);
+        }
+
+      } catch (e) {
+        console.error(e)
+        this.$message.error("网络异常或服务未启动");
+      }
     }
-  } catch (e) {
-    this.$message.warning("用户名已存在，请更换其他用户名！");
-     }
-   }
   }
 };
 </script>
 
 <style scoped>
 .register-index {
-  background: #f6f2a8;
-  background-image: url("@/assets/img/login_back.png");
+  width: 100%;
   height: 100vh;
+  background-color: #f6f2a8;
+  background-image: url("@/assets/img/login_back.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   position: relative;
 }
 
 .register-window-index {
-  padding: 20px;
+  padding: 30px;
   width: 580px;
-  height: 480px;
   background: #fdfac4;
   position: absolute;
   left: 50%;
@@ -132,11 +130,12 @@ export default {
   transform: translate(-50%, -50%);
   border-radius: 10px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+  z-index: 99;
 }
 
 .title {
   text-align: center;
-  margin: 10px auto 20px;
+  margin: 0 auto 20px;
   font-size: 25px;
 }
 
@@ -147,15 +146,16 @@ export default {
   text-align: center;
   font-size: 12px;
   color: #666;
+  z-index: 9;
 }
 
 .el-button--success {
-  background-color: #f6f2a8;
-  border-color: #f6f2a8;
-  color: #333;
+  background-color: #f6f2a8 !important;
+  border-color: #f6f2a8 !important;
+  color: #333 !important;
 }
 .el-button--success:hover {
-  background-color: #f0ec95;
-  border-color: #f0ec95;
+  background-color: #f0ec95 !important;
+  border-color: #f0ec95 !important;
 }
 </style>
